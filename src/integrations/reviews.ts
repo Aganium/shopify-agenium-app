@@ -2,7 +2,7 @@ import { HandlerParams, HandlerResult } from '../types';
 import logger from '../logger';
 
 // Judge.me API
-async function judgemeRequest(method: string, path: string, body?: unknown) {
+async function judgemeRequest(method: string, path: string, body?: unknown): Promise<any> {
   const token = process.env.JUDGEME_API_TOKEN;
   if (!token) throw new Error('Judge.me API token not configured');
   const res = await fetch(`https://judge.me/api/v1${path}`, {
@@ -15,7 +15,7 @@ async function judgemeRequest(method: string, path: string, body?: unknown) {
 }
 
 // Loox API
-async function looxRequest(method: string, path: string, body?: unknown) {
+async function looxRequest(method: string, path: string, body?: unknown): Promise<any> {
   const key = process.env.LOOX_API_KEY;
   if (!key) throw new Error('Loox API key not configured');
   const res = await fetch(`https://api.loox.io/v1${path}`, {

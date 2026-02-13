@@ -2,7 +2,7 @@ import { HandlerParams, HandlerResult } from '../types';
 import logger from '../logger';
 
 // ShipStation
-async function shipstationRequest(method: string, path: string, body?: unknown) {
+async function shipstationRequest(method: string, path: string, body?: unknown): Promise<any> {
   const key = process.env.SHIPSTATION_API_KEY;
   const secret = process.env.SHIPSTATION_API_SECRET;
   if (!key || !secret) throw new Error('ShipStation API credentials not configured');
@@ -17,7 +17,7 @@ async function shipstationRequest(method: string, path: string, body?: unknown) 
 }
 
 // Shippo
-async function shippoRequest(method: string, path: string, body?: unknown) {
+async function shippoRequest(method: string, path: string, body?: unknown): Promise<any> {
   const token = process.env.SHIPPO_API_TOKEN;
   if (!token) throw new Error('Shippo API token not configured');
   const res = await fetch(`https://api.goshippo.com${path}`, {

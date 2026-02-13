@@ -1,7 +1,7 @@
 import logger from '../logger';
 import { DNSRegistration } from '../types';
 
-const DNS_URL = process.env.AGENIUM_DNS_URL || 'http://185.204.169.26:3000';
+const DNS_URL = process.env.AGENIUM_DNS_URL || 'https://dns.agenium.net';
 const API_KEY = process.env.AGENIUM_API_KEY || '';
 
 export async function registerAgent(registration: DNSRegistration): Promise<boolean> {

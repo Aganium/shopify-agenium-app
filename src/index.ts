@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import { reportBug } from './lib/bug-reporter';
 import { createAuthRouter } from './shopify/auth';
 import { createWebhookRouter, onWebhook, webhookTopicToEventType } from './shopify/webhooks';
 import { createAgentRouter } from './agent/server';
@@ -50,7 +51,7 @@ app.listen(PORT, async () => {
   if (domain && host && apiKey) {
     const ok = await registerAgent({ domain, url: host, apiKey });
     if (ok) logger.info(`Registered agent: ${domain}`);
-    else logger.warn('DNS registration failed — will retry on next restart');
+    else { logger.warn('DNS registration failed — will retry on next restart'); reportBug({ severity: 'high', errorType: 'dns', errorCode: 'DNS_REGISTER_FAIL', message: 'Registration failed' }, 'shopify-agenium-app'); }
   }
 });
 

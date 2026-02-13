@@ -36,19 +36,19 @@ export class ShopifyAdminClient {
   async restGet<T = any>(path: string, query?: Record<string, string>): Promise<T> {
     logger.debug(`REST GET ${path}`, { query });
     const res = await this.rest.get({ path, query });
-    return res.body as T;
+    return res.body as unknown as T;
   }
 
   async restPost<T = any>(path: string, data: unknown): Promise<T> {
     logger.debug(`REST POST ${path}`);
-    const res = await this.rest.post({ path, data, type: 'application/json' as any });
-    return res.body as T;
+    const res = await this.rest.post({ path, data: data as Record<string, any>, type: 'application/json' as any });
+    return res.body as unknown as T;
   }
 
   async restPut<T = any>(path: string, data: unknown): Promise<T> {
     logger.debug(`REST PUT ${path}`);
-    const res = await this.rest.put({ path, data, type: 'application/json' as any });
-    return res.body as T;
+    const res = await this.rest.put({ path, data: data as Record<string, any>, type: 'application/json' as any });
+    return res.body as unknown as T;
   }
 
   async restDelete(path: string): Promise<void> {

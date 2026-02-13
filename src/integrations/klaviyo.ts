@@ -13,7 +13,7 @@ function headers() {
   };
 }
 
-async function klaviyoRequest(method: string, path: string, body?: unknown) {
+async function klaviyoRequest(method: string, path: string, body?: unknown): Promise<any> {
   const res = await fetch(`${KLAVIYO_BASE}${path}`, {
     method,
     headers: headers(),

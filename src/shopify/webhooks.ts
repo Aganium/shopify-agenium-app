@@ -11,9 +11,15 @@ export function onWebhook(listener: WebhookListener): void {
 }
 
 function verifyWebhook(body: Buffer, hmac: string): boolean {
-  const secret = process.env.SHOPIFY_API_SECRET || '';
+  const secret = process.env.SHOPIFY_API_SECRET;
+  if (!secret) {
+    throw new Error('SHOPIFY_API_SECRET environment variable is required for webhook verification');
+  }
   const computed = crypto.createHmac('sha256', secret).update(body).digest('base64');
-  return crypto.timingSafeEqual(Buffer.from(computed), Buffer.from(hmac));
+  const computedBuf = Buffer.from(computed);
+  const hmacBuf = Buffer.from(hmac);
+  if (computedBuf.length !== hmacBuf.length) return false;
+  return crypto.timingSafeEqual(computedBuf, hmacBuf);
 }
 
 export function createWebhookRouter(): Router {

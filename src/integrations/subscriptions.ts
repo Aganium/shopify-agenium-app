@@ -9,7 +9,7 @@ function headers() {
   return { 'X-Recharge-Access-Token': token, 'Content-Type': 'application/json' };
 }
 
-async function rechargeRequest(method: string, path: string, body?: unknown) {
+async function rechargeRequest(method: string, path: string, body?: unknown): Promise<any> {
   const res = await fetch(`${RECHARGE_BASE}${path}`, {
     method,
     headers: headers(),
